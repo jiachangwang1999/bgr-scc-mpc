@@ -1,0 +1,32 @@
+{
+  "title": "Code for: From forecast skill to control benefit - calibrated rainfall forecasts and stochastic model predictive control for blue-green roofs",
+  "upload_type": "software",
+  "description": "Analysis code for the paper. It downloads and pairs the rainfall observations and forecasts, calibrates the TIGGE control forecast with the seasonally coherent calibration (SCC) model, runs the blue-green roof water balance under stochastic model predictive control, and reproduces the results figures (Figures 4-9). Input data are public (NOAA GSOD, ECMWF TIGGE, Zenodo REA) and are not redistributed here.",
+  "creators": [
+    {
+      "name": "Wang, Jiachang",
+      "affiliation": "Department of Infrastructure Engineering, The University of Melbourne"
+    },
+    {
+      "name": "Wang, Quan J.",
+      "affiliation": "Department of Infrastructure Engineering, The University of Melbourne; College of Hydrology and Water Resources, Hohai University"
+    },
+    {
+      "name": "Wang, Jun",
+      "affiliation": "School of Civil Engineering, Shandong University"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "blue-green roof",
+    "model predictive control",
+    "statistical postprocessing",
+    "seasonally coherent calibration",
+    "rainfall forecast",
+    "stormwater management",
+    "dynamic programming"
+  ],
+  "notes": "Prepared for submission to Water Resources Research."
+}

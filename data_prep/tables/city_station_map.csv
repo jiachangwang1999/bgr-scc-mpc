@@ -1,0 +1,9 @@
+city,country,koppen,station_id,station_name,dist_km
+Sydney,Australia,Cfa,947670-99999,SYDNEY AIRPORT AMO,14.1
+KualaLumpur,Malaysia,Af,486470-99999,KUALA LUMPUR INTL,15.3
+Lagos,Nigeria,Aw,652010-99999,MURTALA MUHAMMED,1.4
+Mumbai,India,Am,430030-99999,CHHATRAPATI SHIVAJI MAHARAJ,5.5
+Guangzhou,China,Cwa,594930-99999,BAOAN INTL,34.1
+Chicago,United States,Dfa,725340-14819,CHICAGO MIDWAY INTL ARPT,10.2
+Montreal,Canada,Dfb,716120-99999,MCTAVISH QUE,7.0
+London,United Kingdom,Cfb,036720-99999,NORTHOLT,21.6

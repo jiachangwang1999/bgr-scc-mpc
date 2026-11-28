@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Downloaded data and intermediate products
+data/
+figures_out/
+*.tif
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
