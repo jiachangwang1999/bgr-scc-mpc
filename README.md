@@ -123,7 +123,7 @@ Five arms per city, ordered by how much forecast information they use:
 | --- | --- | --- |
 | `S0` | NC (no control) | none, the roof is left untouched |
 | `S1` | RAW | raw deterministic forecast |
-| `S2` | SCC-MEAN | conditional mean `E[o|f]` |
+| `S2` | SCC-MEAN | conditional mean `E[o\|f]` |
 | `S3` | SCC-DIS | calibrated 50-member ensemble |
 | `S4` | PF | perfect forecast, upper bound |
 
