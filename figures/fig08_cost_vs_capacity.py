@@ -10,12 +10,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figure_style import fit_legend
+from summary_io import load_summary
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "figures_out"
+try:
+    OUT.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
 
 CITIES = ["Sydney", "KualaLumpur", "Lagos", "Mumbai",
           "Guangzhou", "Chicago", "Montreal", "London"]
@@ -92,8 +97,7 @@ rows = []
 for ss in SS_LIST:
     for c in CITIES:
         _d = ("mpc_results_paper" if ss == 200 else f"mpc_results_ss{ss:g}")
-        s = pd.read_csv(DATA / _d / "summary.csv",
-                        encoding="utf-8-sig").set_index("exp")
+        s = load_summary(DATA / _d / "summary.csv", city=c)
         r = dict(city=c, ss=ss)
         for a, nm in (("S1", "RAW"), ("S2", "MEAN"), ("S3", "DIS"), ("S4", "PF")):
             O = float(s.loc[a, "sum_O"])

@@ -89,21 +89,24 @@ This package reproduces the results figures only, i.e. figures 4-9.
 
 | Figure | Produced by | Reads |
 | --- | --- | --- |
-| 4, two regimes | `figures/fig04_two_regimes.py` | `data/mpc_results_paper/`, `data/paired_fc/` |
+| 4, two regimes | `figures/fig04_two_regimes.py` | `data/mpc_results_paper/`, `data/tigge_cities/` |
 | 5, cost vs lead time | `figures/prepare_lead_scan.py`, then `figures/fig05_cost_vs_lead.py` | `data/mpc_results_h1` ... `h10` |
 | 6, CRPS | `figures/prepare_crps.py`, then `figures/fig06_crps.py` | `data/scc/calibrated*/`, `data/tigge_cities/` |
 | 7, cost reduction | `figures/fig07_reduction.py` | `data/mpc_results_paper/summary.csv` |
 | 8, cost vs storage | `figures/fig08_cost_vs_capacity.py` | `data/mpc_results_ss*/`, `data/mpc_results_paper/` |
 | 9, alpha-beta scan | `figures/prepare_ab_scan.py`, then `figures/fig09_alpha_beta.py` | `data/mpc_results_ab_*/` |
 
-Figures are written to `figures_out/`. Figure 1 was drawn by hand; figures 2 and
+Figures are written to `figures_out/`, which each script creates if it does not
+exist. Figure 1 was drawn by hand; figures 2 and
 3 were assembled in a vector editor; the six results figures are written
 directly.
 
 ## 6. Model settings and arms
 
-All parameters live in `mpc/mpc_config.py`; no other module hard-codes a number.
-The paper configuration is the default there:
+All model parameters live in `mpc/mpc_config.py`. The figure scripts repeat a few
+display constants of their own (the storage capacity used for a reference line,
+city latitudes, arm colours); these are used for drawing only and affect no
+model result. The paper configuration is the default in `mpc_config.py`:
 
 | Setting | Value |
 | --- | --- |

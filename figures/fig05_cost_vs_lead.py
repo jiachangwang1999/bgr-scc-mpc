@@ -16,6 +16,10 @@ from matplotlib.patches import Patch
 ROOT = Path(__file__).resolve().parents[1]
 
 OUT = Path(__file__).resolve().parents[1] / "figures_out"
+try:
+    OUT.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
 SRC = ROOT / "figures_out" / "hscan_cost.csv"
 
 C_BASE = "#3E6E9E"

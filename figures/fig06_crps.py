@@ -17,6 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SER = ROOT / "figures_out"
 OUT = ROOT / "figures_out"
+try:
+    OUT.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
 CRPS_CSV = ROOT / "figures_out" / "crps_h10.csv"
 
 CITIES = ["Sydney", "KualaLumpur", "Lagos", "Mumbai",

@@ -17,6 +17,10 @@ from matplotlib.ticker import NullFormatter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures_out"
+try:
+    OUT.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
 SRC = OUT / "ab_scan_long.csv"
 
 CITIES = ["Sydney", "KualaLumpur", "Lagos", "Mumbai",

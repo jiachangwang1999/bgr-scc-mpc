@@ -11,11 +11,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figure_style import fit_legend
+from summary_io import load_summary
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "figures_out"
+try:
+    OUT.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
 
 CITIES = ["Sydney", "KualaLumpur", "Lagos", "Mumbai",
           "Guangzhou", "Chicago", "Montreal", "London"]
@@ -43,10 +48,12 @@ COL = {"RB": "#7A7A7A", "RAW": "#3E8E5A", "MEAN": "#E8A33D",
 LABEL = {"RB": "RB", "RAW": "RAW", "MEAN": "CALIBRATED MEAN",
          "DIS": "CALIBRATED", "PF": "PERFECT"}
 
+_SUMMARY = (Path(os.environ.get("MPC_RESULTS_DIR", str(DATA / "mpc_results_paper")))
+            / "summary.csv")
+
 rows = {}
 for c in CITIES:
-    s = pd.read_csv(Path(os.environ.get("MPC_RESULTS_DIR", str(DATA / "mpc_results_paper"))) / "summary.csv",
-                    encoding="utf-8-sig").set_index("exp")
+    s = load_summary(_SUMMARY, city=c)
     b = s["sum_B"]
     rows[c] = dict(RB=-b["S0"], RAW=-b["S1"], MEAN=-b["S2"],
                    DIS=-b["S3"], PF=-b["S4"])

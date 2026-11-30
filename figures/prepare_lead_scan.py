@@ -7,10 +7,16 @@ from pathlib import Path
 import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from summary_io import load_summary
 
 DATA = Path(os.environ.get("MPC_DATA_DIR",
                         str(Path(__file__).resolve().parents[1] / "data")))
 OUT = Path(__file__).resolve().parents[1] / "figures_out" / "hscan_cost.csv"
+try:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
 CITIES = ["Sydney", "KualaLumpur", "Lagos", "Mumbai",
           "Guangzhou", "Chicago", "Montreal", "London"]
 HS = list(range(1, 11))
@@ -20,9 +26,11 @@ for H in HS:
     for c in CITIES:
         p = DATA / f"mpc_results_h{H}" / "summary.csv"
         if not p.exists():
-
             continue
-        s = pd.read_csv(p, encoding="utf-8-sig").set_index("exp")
+        try:
+            s = load_summary(p, city=c)
+        except ValueError:
+            continue
         rows.append(dict(city=c, H=H,
                          RB=round(-float(s.loc["S0", "sum_B"]), 2),
                          PF=round(-float(s.loc["S4", "sum_B"]), 2),

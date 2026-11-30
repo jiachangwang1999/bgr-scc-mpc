@@ -20,6 +20,10 @@ from matplotlib.patches import Patch
 DATA = Path(os.environ.get("MPC_DATA_DIR",
                         str(Path(__file__).resolve().parents[1] / "data")))
 OUT = Path(__file__).resolve().parents[1] / "figures_out"
+try:
+    OUT.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
 SSMAX = 200.0
 
 C_RB = "#9A9A9A"

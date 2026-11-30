@@ -4,12 +4,18 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from summary_io import load_summary
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "figures_out"
+try:
+    OUT.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass
 
 CITIES = ["Sydney", "KualaLumpur", "Lagos", "Mumbai",
           "Guangzhou", "Chicago", "Montreal", "London"]
@@ -39,7 +45,10 @@ for a, b in GRID:
         p = dirname(a, b) / "summary.csv"
         if not p.exists():
             MISS.append((a, b, c)); continue
-        s = pd.read_csv(p, encoding="utf-8-sig").set_index("exp")
+        try:
+            s = load_summary(p, city=c)
+        except ValueError:
+            MISS.append((a, b, c)); continue
         d = dict(city=c, alpha=a, beta=b, ratio=a / b)
         for arm, nm in (("S0", "RB"), ("S1", "RAW"), ("S2", "MEAN"),
                         ("S3", "DIS"), ("S4", "PF")):
